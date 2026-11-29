@@ -6,15 +6,15 @@
 #SBATCH --mem=32G
 #SBATCH --time=24:00:00
 #SBATCH --account=rc_general
-#SBATCH --output=/work/%u/vla-adapter/CSCE585-Project/EfficientVLAManyLayerDrop/hpc_logs/qwt_%j/accuracy.out
-#SBATCH --error=/work/%u/vla-adapter/CSCE585-Project/EfficientVLAManyLayerDrop/hpc_logs/qwt_%j/log.err
+#SBATCH --output=/work/%u/vla-adapter/CSCE585-Project/EfficientVLATwelveLayerDrop/hpc_logs/qwt_%j/accuracy.out
+#SBATCH --error=/work/%u/vla-adapter/CSCE585-Project/EfficientVLATwelveLayerDrop/hpc_logs/qwt_%j/log.err
 
 set -euo pipefail
 
 source /home/apps/anaconda/3.12/etc/profile.d/conda.sh
 conda activate vla-adapter
 
-cd /work/codyam/vla-adapter/CSCE585-Project/EfficientVLAManyLayerDrop
+cd /work/codyam/vla-adapter/CSCE585-Project/EfficientVLATwelveLayerDrop
 mkdir -p eval_logs
 
 hostname
