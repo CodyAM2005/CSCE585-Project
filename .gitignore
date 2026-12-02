@@ -11,6 +11,7 @@ logs/
 __pycache__/
 *.egg-info/
 outputs/
+checkpoints/
 data/
 libero_rlds/
 pretrained_models/
