@@ -9,7 +9,7 @@
 #SBATCH --output=src/EfficientVLA/hpc_logs/runTune_%j.out
 #SBATCH --error=src/EfficientVLA/hpc_logs/runTune_%j.err
 
-# Fine-tunes the base (full-depth) VLA-Adapter model on LIBERO-10. Submit from the project root:
+# Fine-tunes the base (full-depth) VLA-Adapter model on LIBERO-Spatial. Submit from the project root:
 #   sbatch runTune.sh
 # Extra arguments go to finetune.py and override the values below, e.g. --max_steps 20
 
@@ -31,7 +31,7 @@ export HF_HOME=${HF_HOME:-$PROJECT_ROOT/.cache/huggingface}
 cd "$REPO_DIR"
 mkdir -p logs "$CKPT_DIR"
 
-data_name=libero_10_no_noops
+data_name=libero_spatial_no_noops
 VLM_PATH=pretrained_models/prism-qwen25-extra-dinosiglip-224px-0_5b
 
 for required in \
@@ -55,8 +55,8 @@ export MKL_NUM_THREADS=2
 export TF_NUM_INTRAOP_THREADS=1
 export TF_NUM_INTEROP_THREADS=1
 
-# Full dataset: no task filter. The filter in prismatic/vla/datasets/rlds/dataset.py looks up
-# libero_spatial task names, so any IDs set here would discard every libero_10 trajectory.
+# Full dataset: all 10 tasks, so no task filter. Setting IDs here would also import LIBERO, which
+# prompts for input on first use and would fail in a batch job without ~/.libero/config.yaml.
 unset KEEP_TASK_IDS
 
 # --project: otherwise uv picks up src/EfficientVLA/pyproject.toml instead of the root one.
@@ -86,6 +86,6 @@ uv run --project "$PROJECT_ROOT" --no-sync torchrun --standalone --nnodes 1 --np
   --use_pro_version True \
   --wandb_entity "vla-adapter" \
   --wandb_project "$data_name" \
-  --run_id_note VLA-Adapter--libero_10_no_noops_A100_Full_Dataset--$current_time \
+  --run_id_note VLA-Adapter--${data_name}_A100_Full_Dataset--$current_time \
   "$@" \
-  > logs/VLA-Adapter--libero_10_no_noops_A100_Full_Dataset--$current_time.log
+  > logs/VLA-Adapter--${data_name}_A100_Full_Dataset--$current_time.log
