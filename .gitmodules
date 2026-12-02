@@ -1,0 +1,3 @@
+[submodule "src/EfficientVLA/LIBERO"]
+	path = src/EfficientVLA/LIBERO
+	url = https://github.com/Lifelong-Robot-Learning/LIBERO.git

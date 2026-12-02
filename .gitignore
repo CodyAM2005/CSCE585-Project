@@ -1,19 +1,34 @@
+# Python / envs
+__pycache__/
+*.egg-info/
+.venv/
+src/**/uv.lock
+
+# Model weights and checkpoints
 *.pt
 *.pth
 *.safetensors
 *.bin
 *.ckpt
+checkpoints/
+outputs/
+**/pretrained_models/*
+!**/pretrained_models/configs/
+*.back.*
+
+# Data
+data/
+libero_rlds/
+*tfrecord*
+
+# Logs
+logs/
+hpc_logs/
 runs/
 rollouts/
 wandb/
-logs/
-__pycache__/
-*.egg-info/
-outputs/
-checkpoints/
-data/
-libero_rlds/
-pretrained_models/
-LIBERO/
 *.err
-*tfrecord*
+
+# Only one LIBERO (the submodule in src/EfficientVLA); the copies use it
+src/*/LIBERO/
+!src/EfficientVLA/LIBERO/
