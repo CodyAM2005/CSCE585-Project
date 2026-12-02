@@ -1,0 +1,50 @@
+node031
+Fri Nov 13 09:50:40 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:17:00.0 Off |                    0 |
+| N/A   28C    P0             60W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA A100-SXM4-40GB          On  |   00000000:31:00.0 Off |                    0 |
+| N/A   49C    P0            284W /  400W |   20403MiB /  40960MiB |    100%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA A100-SXM4-40GB          On  |   00000000:B1:00.0 Off |                    0 |
+| N/A   32C    P0            136W /  400W |   11913MiB /  40960MiB |     99%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA A100-SXM4-40GB          On  |   00000000:CA:00.0 Off |                    0 |
+| N/A   34C    P0            108W /  400W |   11481MiB /  40960MiB |     99%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    1   N/A  N/A         3034746      C   ....pixi/envs/default/bin/python      13414MiB |
+|    1   N/A  N/A         3043461      C   ....pixi/envs/default/bin/python       6972MiB |
+|    2   N/A  N/A         2988475      C   ...a/envs/crystalgrpo/bin/python       1522MiB |
+|    2   N/A  N/A         2988478      C   ...a/envs/crystalgrpo/bin/python       1486MiB |
+|    2   N/A  N/A         2988479      C   ...a/envs/crystalgrpo/bin/python       1636MiB |
+|    2   N/A  N/A         2988480      C   ...a/envs/crystalgrpo/bin/python       1362MiB |
+|    2   N/A  N/A         2988481      C   ...a/envs/crystalgrpo/bin/python       1206MiB |
+|    2   N/A  N/A         2988482      C   ...a/envs/crystalgrpo/bin/python       1710MiB |
+|    2   N/A  N/A         2988483      C   ...a/envs/crystalgrpo/bin/python       1266MiB |
+|    2   N/A  N/A         2988484      C   ...a/envs/crystalgrpo/bin/python       1670MiB |
+|    3   N/A  N/A         2997155      C   ...a/envs/crystalgrpo/bin/python       1466MiB |
+|    3   N/A  N/A         2997158      C   ...a/envs/crystalgrpo/bin/python       1774MiB |
+|    3   N/A  N/A         2997159      C   ...a/envs/crystalgrpo/bin/python       1540MiB |
+|    3   N/A  N/A         2997160      C   ...a/envs/crystalgrpo/bin/python       1036MiB |
+|    3   N/A  N/A         2997161      C   ...a/envs/crystalgrpo/bin/python       1340MiB |
+|    3   N/A  N/A         2997162      C   ...a/envs/crystalgrpo/bin/python       1256MiB |
+|    3   N/A  N/A         2997163      C   ...a/envs/crystalgrpo/bin/python       1712MiB |
+|    3   N/A  N/A         2997164      C   ...a/envs/crystalgrpo/bin/python       1302MiB |
++-----------------------------------------------------------------------------------------+

@@ -16,7 +16,5 @@ data/
 libero_rlds/
 pretrained_models/
 LIBERO/
-hpc_logs/
 *.err
-*.out
 *tfrecord*

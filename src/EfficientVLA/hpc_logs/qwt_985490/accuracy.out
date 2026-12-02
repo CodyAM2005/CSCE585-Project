@@ -1,0 +1,42 @@
+node034
+Fri Nov 13 09:20:04 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:17:00.0 Off |                    0 |
+| N/A   33C    P0             77W /  400W |       0MiB /  40960MiB |    100%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA A100-SXM4-40GB          On  |   00000000:31:00.0 Off |                    0 |
+| N/A   36C    P0            116W /  400W |   10101MiB /  40960MiB |     99%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA A100-SXM4-40GB          On  |   00000000:B1:00.0 Off |                    0 |
+| N/A   29C    P0             64W /  400W |    3691MiB /  40960MiB |     37%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA A100-SXM4-40GB          On  |   00000000:CA:00.0 Off |                    0 |
+| N/A   34C    P0             60W /  400W |    5675MiB /  40960MiB |     15%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    1   N/A  N/A         1123343      C   ...a/envs/crystalgrpo/bin/python       1164MiB |
+|    1   N/A  N/A         1123346      C   ...a/envs/crystalgrpo/bin/python       1382MiB |
+|    1   N/A  N/A         1123347      C   ...a/envs/crystalgrpo/bin/python       1310MiB |
+|    1   N/A  N/A         1123348      C   ...a/envs/crystalgrpo/bin/python       1206MiB |
+|    1   N/A  N/A         1123349      C   ...a/envs/crystalgrpo/bin/python       1774MiB |
+|    1   N/A  N/A         1123350      C   ...a/envs/crystalgrpo/bin/python       1000MiB |
+|    1   N/A  N/A         1123351      C   ...a/envs/crystalgrpo/bin/python       1124MiB |
+|    1   N/A  N/A         1123352      C   ...a/envs/crystalgrpo/bin/python       1086MiB |
+|    2   N/A  N/A          941475      C   ...etic_campaign/venv/bin/python       3680MiB |
+|    3   N/A  N/A         1085334      C   ...e/jiarongx/loravqc/bin/python       5664MiB |
++-----------------------------------------------------------------------------------------+
