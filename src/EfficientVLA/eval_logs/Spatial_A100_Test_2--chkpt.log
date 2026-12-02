@@ -1,0 +1,183 @@
+Using LIBERO constants:
+  NUM_ACTIONS_CHUNK = 8
+  ACTION_DIM = 7
+  PROPRIO_DIM = 8
+  ACTION_PROPRIO_NORMALIZATION_TYPE = bounds_q99
+If needed, manually set the correct constants in `prismatic/vla/constants.py`!
+Instantiating pretrained VLA policy...
+Created backup of original config at: /work/codyam/vla-adapter/EfficientVLA/outputs/configs+libero_spatial_no_noops+b16+lr-0.0002+lora-r64+dropout-0.0--image_aug--VLA-Adapter--libero_spatial_no_noops_A100----7500_chkpt/config.json.back.20260415_134206
+Updated config.json at: /work/codyam/vla-adapter/EfficientVLA/outputs/configs+libero_spatial_no_noops+b16+lr-0.0002+lora-r64+dropout-0.0--image_aug--VLA-Adapter--libero_spatial_no_noops_A100----7500_chkpt/config.json
+Changes made:
+  - Set AutoConfig to "configuration_prismatic.OpenVLAConfig"
+  - Set AutoModelForVision2Seq to "modeling_prismatic.OpenVLAForActionPrediction"
+Loaded model: <class 'prismatic.extern.hf.modeling_prismatic.OpenVLAForActionPrediction'>
+04/15 [13:42:53] INFO     | >> Logging to local log file: run_libero_eval.py:206
+                          ./experiments/logs/EVAL-libero_                       
+                          spatial-openvla-2026_04_15-13_4                       
+                          2_06.txt                                              
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+                 INFO     | >> Task suite: libero_spatial run_libero_eval.py:222
+[Warning]: datasets path /work/codyam/vlm-adapter/EfficientVLA/LIBERO/libero/libero/../datasets does not exist!
+                 INFO     | >> Using default initial      run_libero_eval.py:222
+                          states                                                
+[Warning]: datasets path /work/codyam/vlm-adapter/EfficientVLA/LIBERO/libero/libero/../datasets does not exist!
+04/15 [13:42:55] INFO     | >>                            run_libero_eval.py:222
+                          Task: pick up the black bowl                          
+                          between the plate and the                             
+                          ramekin and place it on the                           
+                          plate                                                 
+                 INFO     | >> Starting episode 1...      run_libero_eval.py:222
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_04_15/2026_04_15-13_42_06--episode=1--success=True--task=pick_up_the_black_bowl_between_the_plate_and_the_r.mp4
+04/15 [13:43:03] INFO     | >> Success: True              run_libero_eval.py:222
+                 INFO     | >> # episodes completed so    run_libero_eval.py:222
+                          far: 1                                                
+                 INFO     | >> # successes: 1 (100.0%)    run_libero_eval.py:222
+                 INFO     | >>                            run_libero_eval.py:222
+                          Task: pick up the black bowl                          
+                          between the plate and the                             
+                          ramekin and place it on the                           
+                          plate                                                 
+                 INFO     | >> Starting episode 2...      run_libero_eval.py:222
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_04_15/2026_04_15-13_42_06--episode=2--success=True--task=pick_up_the_black_bowl_between_the_plate_and_the_r.mp4
+04/15 [13:43:08] INFO     | >> Success: True              run_libero_eval.py:222
+                 INFO     | >> # episodes completed so    run_libero_eval.py:222
+                          far: 2                                                
+                 INFO     | >> # successes: 2 (100.0%)    run_libero_eval.py:222
+                 INFO     | >>                            run_libero_eval.py:222
+                          Task: pick up the black bowl                          
+                          between the plate and the                             
+                          ramekin and place it on the                           
+                          plate                                                 
+                 INFO     | >> Starting episode 3...      run_libero_eval.py:222
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_04_15/2026_04_15-13_42_06--episode=3--success=True--task=pick_up_the_black_bowl_between_the_plate_and_the_r.mp4
+04/15 [13:43:17] INFO     | >> Success: True              run_libero_eval.py:222
+                 INFO     | >> # episodes completed so    run_libero_eval.py:222
+                          far: 3                                                
+                 INFO     | >> # successes: 3 (100.0%)    run_libero_eval.py:222
+                 INFO     | >>                            run_libero_eval.py:222
+                          Task: pick up the black bowl                          
+                          between the plate and the                             
+                          ramekin and place it on the                           
+                          plate                                                 
+                 INFO     | >> Starting episode 4...      run_libero_eval.py:222
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_04_15/2026_04_15-13_42_06--episode=4--success=True--task=pick_up_the_black_bowl_between_the_plate_and_the_r.mp4
+04/15 [13:43:23] INFO     | >> Success: True              run_libero_eval.py:222
+                 INFO     | >> # episodes completed so    run_libero_eval.py:222
+                          far: 4                                                
+                 INFO     | >> # successes: 4 (100.0%)    run_libero_eval.py:222
+                 INFO     | >>                            run_libero_eval.py:222
+                          Task: pick up the black bowl                          
+                          between the plate and the                             
+                          ramekin and place it on the                           
+                          plate                                                 
+                 INFO     | >> Starting episode 5...      run_libero_eval.py:222
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_04_15/2026_04_15-13_42_06--episode=5--success=True--task=pick_up_the_black_bowl_between_the_plate_and_the_r.mp4
+04/15 [13:43:30] INFO     | >> Success: True              run_libero_eval.py:222
+                 INFO     | >> # episodes completed so    run_libero_eval.py:222
+                          far: 5                                                
+                 INFO     | >> # successes: 5 (100.0%)    run_libero_eval.py:222
+                 INFO     | >>                            run_libero_eval.py:222
+                          Task: pick up the black bowl                          
+                          between the plate and the                             
+                          ramekin and place it on the                           
+                          plate                                                 
+                 INFO     | >> Starting episode 6...      run_libero_eval.py:222
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_04_15/2026_04_15-13_42_06--episode=6--success=True--task=pick_up_the_black_bowl_between_the_plate_and_the_r.mp4
+04/15 [13:43:35] INFO     | >> Success: True              run_libero_eval.py:222
+                 INFO     | >> # episodes completed so    run_libero_eval.py:222
+                          far: 6                                                
+                 INFO     | >> # successes: 6 (100.0%)    run_libero_eval.py:222
+                 INFO     | >>                            run_libero_eval.py:222
+                          Task: pick up the black bowl                          
+                          between the plate and the                             
+                          ramekin and place it on the                           
+                          plate                                                 
+04/15 [13:43:36] INFO     | >> Starting episode 7...      run_libero_eval.py:222
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_04_15/2026_04_15-13_42_06--episode=7--success=True--task=pick_up_the_black_bowl_between_the_plate_and_the_r.mp4
+04/15 [13:43:41] INFO     | >> Success: True              run_libero_eval.py:222
+                 INFO     | >> # episodes completed so    run_libero_eval.py:222
+                          far: 7                                                
+                 INFO     | >> # successes: 7 (100.0%)    run_libero_eval.py:222
+                 INFO     | >>                            run_libero_eval.py:222
+                          Task: pick up the black bowl                          
+                          between the plate and the                             
+                          ramekin and place it on the                           
+                          plate                                                 
+                 INFO     | >> Starting episode 8...      run_libero_eval.py:222
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_04_15/2026_04_15-13_42_06--episode=8--success=True--task=pick_up_the_black_bowl_between_the_plate_and_the_r.mp4
+04/15 [13:43:47] INFO     | >> Success: True              run_libero_eval.py:222
+                 INFO     | >> # episodes completed so    run_libero_eval.py:222
+                          far: 8                                                
+                 INFO     | >> # successes: 8 (100.0%)    run_libero_eval.py:222
+                 INFO     | >>                            run_libero_eval.py:222
+                          Task: pick up the black bowl                          
+                          between the plate and the                             
+                          ramekin and place it on the                           
+                          plate                                                 
+                 INFO     | >> Starting episode 9...      run_libero_eval.py:222
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_04_15/2026_04_15-13_42_06--episode=9--success=True--task=pick_up_the_black_bowl_between_the_plate_and_the_r.mp4
+04/15 [13:43:53] INFO     | >> Success: True              run_libero_eval.py:222
+                 INFO     | >> # episodes completed so    run_libero_eval.py:222
+                          far: 9                                                
+                 INFO     | >> # successes: 9 (100.0%)    run_libero_eval.py:222
+                 INFO     | >>                            run_libero_eval.py:222
+                          Task: pick up the black bowl                          
+                          between the plate and the                             
+                          ramekin and place it on the                           
+                          plate                                                 
+                 INFO     | >> Starting episode 10...     run_libero_eval.py:222
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_04_15/2026_04_15-13_42_06--episode=10--success=True--task=pick_up_the_black_bowl_between_the_plate_and_the_r.mp4
+04/15 [13:43:59] INFO     | >> Success: True              run_libero_eval.py:222
+                 INFO     | >> # episodes completed so    run_libero_eval.py:222
+                          far: 10                                               
+                 INFO     | >> # successes: 10 (100.0%)   run_libero_eval.py:222
+                 INFO     | >>                            run_libero_eval.py:222
+                          Task: pick up the black bowl                          
+                          between the plate and the                             
+                          ramekin and place it on the                           
+                          plate                                                 
+                 INFO     | >> Starting episode 11...     run_libero_eval.py:222
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_04_15/2026_04_15-13_42_06--episode=11--success=True--task=pick_up_the_black_bowl_between_the_plate_and_the_r.mp4
+04/15 [13:44:05] INFO     | >> Success: True              run_libero_eval.py:222
+                 INFO     | >> # episodes completed so    run_libero_eval.py:222
+                          far: 11                                               
+                 INFO     | >> # successes: 11 (100.0%)   run_libero_eval.py:222
+                 INFO     | >>                            run_libero_eval.py:222
+                          Task: pick up the black bowl                          
+                          between the plate and the                             
+                          ramekin and place it on the                           
+                          plate                                                 
+                 INFO     | >> Starting episode 12...     run_libero_eval.py:222
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_04_15/2026_04_15-13_42_06--episode=12--success=True--task=pick_up_the_black_bowl_between_the_plate_and_the_r.mp4
+04/15 [13:44:11] INFO     | >> Success: True              run_libero_eval.py:222
+                 INFO     | >> # episodes completed so    run_libero_eval.py:222
+                          far: 12                                               
+                 INFO     | >> # successes: 12 (100.0%)   run_libero_eval.py:222
+                 INFO     | >>                            run_libero_eval.py:222
+                          Task: pick up the black bowl                          
+                          between the plate and the                             
+                          ramekin and place it on the                           
+                          plate                                                 
+                 INFO     | >> Starting episode 13...     run_libero_eval.py:222
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_04_15/2026_04_15-13_42_06--episode=13--success=True--task=pick_up_the_black_bowl_between_the_plate_and_the_r.mp4
+04/15 [13:44:18] INFO     | >> Success: True              run_libero_eval.py:222
+                 INFO     | >> # episodes completed so    run_libero_eval.py:222
+                          far: 13                                               
+                 INFO     | >> # successes: 13 (100.0%)   run_libero_eval.py:222
+                 INFO     | >>                            run_libero_eval.py:222
+                          Task: pick up the black bowl                          
+                          between the plate and the                             
+                          ramekin and place it on the                           
+                          plate                                                 
+                 INFO     | >> Starting episode 14...     run_libero_eval.py:222
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_04_15/2026_04_15-13_42_06--episode=14--success=True--task=pick_up_the_black_bowl_between_the_plate_and_the_r.mp4
+04/15 [13:44:24] INFO     | >> Success: True              run_libero_eval.py:222
+                 INFO     | >> # episodes completed so    run_libero_eval.py:222
+                          far: 14                                               
+                 INFO     | >> # successes: 14 (100.0%)   run_libero_eval.py:222
+                 INFO     | >>                            run_libero_eval.py:222
+                          Task: pick up the black bowl                          
+                          between the plate and the                             
+                          ramekin and place it on the                           
+                          plate                                                 
+                 INFO     | >> Starting episode 15...     run_libero_eval.py:222

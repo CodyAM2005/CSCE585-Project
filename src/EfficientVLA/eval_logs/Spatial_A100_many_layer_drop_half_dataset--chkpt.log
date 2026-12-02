@@ -1,0 +1,172 @@
+Using LIBERO constants:
+  NUM_ACTIONS_CHUNK = 8
+  ACTION_DIM = 7
+  PROPRIO_DIM = 8
+  ACTION_PROPRIO_NORMALIZATION_TYPE = bounds_q99
+If needed, manually set the correct constants in `prismatic/vla/constants.py`!
+Instantiating pretrained VLA policy...
+Created backup of original config at: /work/codyam/vla-adapter/EfficientVLA/outputs/configs+libero_spatial_no_noops+b16+lr-0.0002+lora-r64+dropout-0.0--image_aug--spatial_many_layerdrop_half_dataset--40000_chkpt/config.json.back.20261115_092736
+Updated config.json at: /work/codyam/vla-adapter/EfficientVLA/outputs/configs+libero_spatial_no_noops+b16+lr-0.0002+lora-r64+dropout-0.0--image_aug--spatial_many_layerdrop_half_dataset--40000_chkpt/config.json
+Changes made:
+  - Set AutoConfig to "configuration_prismatic.OpenVLAConfig"
+  - Set AutoModelForVision2Seq to "modeling_prismatic.OpenVLAForActionPrediction"
+
+------------------------------------------------------------------------------------------------
+No modeling_prismatic.py found in checkpoint directory.
+Copied current version from: ./prismatic/extern/hf/modeling_prismatic.py
+To checkpoint location: /work/codyam/vla-adapter/EfficientVLA/outputs/configs+libero_spatial_no_noops+b16+lr-0.0002+lora-r64+dropout-0.0--image_aug--spatial_many_layerdrop_half_dataset--40000_chkpt/modeling_prismatic.py
+------------------------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------------------------
+No configuration_prismatic.py found in checkpoint directory.
+Copied current version from: ./prismatic/extern/hf/configuration_prismatic.py
+To checkpoint location: /work/codyam/vla-adapter/EfficientVLA/outputs/configs+libero_spatial_no_noops+b16+lr-0.0002+lora-r64+dropout-0.0--image_aug--spatial_many_layerdrop_half_dataset--40000_chkpt/configuration_prismatic.py
+------------------------------------------------------------------------------------------------
+
+Loaded model: <class 'prismatic.extern.hf.modeling_prismatic.OpenVLAForActionPrediction'>
+11/15 [09:28:10] INFO     | >> Logging to local log file: run_libero_eval.py:270
+                          ./experiments/logs/EVAL-libero_                       
+                          spatial-openvla-2026_11_15-09_2                       
+                          7_36.txt                                              
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+                 INFO     | >> Task suite: libero_spatial run_libero_eval.py:286
+[Warning]: datasets path /work/codyam/vlm-adapter/EfficientVLA/LIBERO/libero/libero/../datasets does not exist!
+                 INFO     | >> Using default initial      run_libero_eval.py:286
+                          states                                                
+[Warning]: datasets path /work/codyam/vlm-adapter/EfficientVLA/LIBERO/libero/libero/../datasets does not exist!
+11/15 [09:28:12] INFO     | >>                            run_libero_eval.py:286
+                          Task: pick up the black bowl on                       
+                          the stove and place it on the                         
+                          plate                                                 
+                 INFO     | >> Starting episode 1...      run_libero_eval.py:286
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_11_15/2026_11_15-09_27_36--episode=1--success=True--task=pick_up_the_black_bowl_on_the_stove_and_place_it_o.mp4
+11/15 [09:28:19] INFO     | >> Success: True              run_libero_eval.py:286
+                 INFO     | >> # episodes completed so    run_libero_eval.py:286
+                          far: 1                                                
+                 INFO     | >> # successes: 1 (100.0%)    run_libero_eval.py:286
+                 INFO     | >>                            run_libero_eval.py:286
+                          Task: pick up the black bowl on                       
+                          the stove and place it on the                         
+                          plate                                                 
+                 INFO     | >> Starting episode 2...      run_libero_eval.py:286
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_11_15/2026_11_15-09_27_36--episode=2--success=True--task=pick_up_the_black_bowl_on_the_stove_and_place_it_o.mp4
+11/15 [09:28:26] INFO     | >> Success: True              run_libero_eval.py:286
+                 INFO     | >> # episodes completed so    run_libero_eval.py:286
+                          far: 2                                                
+                 INFO     | >> # successes: 2 (100.0%)    run_libero_eval.py:286
+                 INFO     | >>                            run_libero_eval.py:286
+                          Task: pick up the black bowl on                       
+                          the stove and place it on the                         
+                          plate                                                 
+                 INFO     | >> Starting episode 3...      run_libero_eval.py:286
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_11_15/2026_11_15-09_27_36--episode=3--success=True--task=pick_up_the_black_bowl_on_the_stove_and_place_it_o.mp4
+11/15 [09:28:33] INFO     | >> Success: True              run_libero_eval.py:286
+                 INFO     | >> # episodes completed so    run_libero_eval.py:286
+                          far: 3                                                
+                 INFO     | >> # successes: 3 (100.0%)    run_libero_eval.py:286
+                 INFO     | >>                            run_libero_eval.py:286
+                          Task: pick up the black bowl on                       
+                          the stove and place it on the                         
+                          plate                                                 
+                 INFO     | >> Starting episode 4...      run_libero_eval.py:286
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_11_15/2026_11_15-09_27_36--episode=4--success=True--task=pick_up_the_black_bowl_on_the_stove_and_place_it_o.mp4
+11/15 [09:28:40] INFO     | >> Success: True              run_libero_eval.py:286
+                 INFO     | >> # episodes completed so    run_libero_eval.py:286
+                          far: 4                                                
+                 INFO     | >> # successes: 4 (100.0%)    run_libero_eval.py:286
+                 INFO     | >>                            run_libero_eval.py:286
+                          Task: pick up the black bowl on                       
+                          the stove and place it on the                         
+                          plate                                                 
+                 INFO     | >> Starting episode 5...      run_libero_eval.py:286
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_11_15/2026_11_15-09_27_36--episode=5--success=True--task=pick_up_the_black_bowl_on_the_stove_and_place_it_o.mp4
+11/15 [09:28:47] INFO     | >> Success: True              run_libero_eval.py:286
+                 INFO     | >> # episodes completed so    run_libero_eval.py:286
+                          far: 5                                                
+                 INFO     | >> # successes: 5 (100.0%)    run_libero_eval.py:286
+                 INFO     | >>                            run_libero_eval.py:286
+                          Task: pick up the black bowl on                       
+                          the stove and place it on the                         
+                          plate                                                 
+                 INFO     | >> Starting episode 6...      run_libero_eval.py:286
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_11_15/2026_11_15-09_27_36--episode=6--success=True--task=pick_up_the_black_bowl_on_the_stove_and_place_it_o.mp4
+11/15 [09:28:54] INFO     | >> Success: True              run_libero_eval.py:286
+                 INFO     | >> # episodes completed so    run_libero_eval.py:286
+                          far: 6                                                
+                 INFO     | >> # successes: 6 (100.0%)    run_libero_eval.py:286
+                 INFO     | >>                            run_libero_eval.py:286
+                          Task: pick up the black bowl on                       
+                          the stove and place it on the                         
+                          plate                                                 
+                 INFO     | >> Starting episode 7...      run_libero_eval.py:286
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_11_15/2026_11_15-09_27_36--episode=7--success=True--task=pick_up_the_black_bowl_on_the_stove_and_place_it_o.mp4
+11/15 [09:29:01] INFO     | >> Success: True              run_libero_eval.py:286
+                 INFO     | >> # episodes completed so    run_libero_eval.py:286
+                          far: 7                                                
+                 INFO     | >> # successes: 7 (100.0%)    run_libero_eval.py:286
+                 INFO     | >>                            run_libero_eval.py:286
+                          Task: pick up the black bowl on                       
+                          the stove and place it on the                         
+                          plate                                                 
+                 INFO     | >> Starting episode 8...      run_libero_eval.py:286
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_11_15/2026_11_15-09_27_36--episode=8--success=True--task=pick_up_the_black_bowl_on_the_stove_and_place_it_o.mp4
+11/15 [09:29:08] INFO     | >> Success: True              run_libero_eval.py:286
+                 INFO     | >> # episodes completed so    run_libero_eval.py:286
+                          far: 8                                                
+                 INFO     | >> # successes: 8 (100.0%)    run_libero_eval.py:286
+                 INFO     | >>                            run_libero_eval.py:286
+                          Task: pick up the black bowl on                       
+                          the stove and place it on the                         
+                          plate                                                 
+                 INFO     | >> Starting episode 9...      run_libero_eval.py:286
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_11_15/2026_11_15-09_27_36--episode=9--success=True--task=pick_up_the_black_bowl_on_the_stove_and_place_it_o.mp4
+11/15 [09:29:16] INFO     | >> Success: True              run_libero_eval.py:286
+                 INFO     | >> # episodes completed so    run_libero_eval.py:286
+                          far: 9                                                
+                 INFO     | >> # successes: 9 (100.0%)    run_libero_eval.py:286
+                 INFO     | >>                            run_libero_eval.py:286
+                          Task: pick up the black bowl on                       
+                          the stove and place it on the                         
+                          plate                                                 
+                 INFO     | >> Starting episode 10...     run_libero_eval.py:286
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_11_15/2026_11_15-09_27_36--episode=10--success=True--task=pick_up_the_black_bowl_on_the_stove_and_place_it_o.mp4
+11/15 [09:29:23] INFO     | >> Success: True              run_libero_eval.py:286
+                 INFO     | >> # episodes completed so    run_libero_eval.py:286
+                          far: 10                                               
+                 INFO     | >> # successes: 10 (100.0%)   run_libero_eval.py:286
+                 INFO     | >>                            run_libero_eval.py:286
+                          Task: pick up the black bowl on                       
+                          the stove and place it on the                         
+                          plate                                                 
+                 INFO     | >> Starting episode 11...     run_libero_eval.py:286
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_11_15/2026_11_15-09_27_36--episode=11--success=True--task=pick_up_the_black_bowl_on_the_stove_and_place_it_o.mp4
+11/15 [09:29:30] INFO     | >> Success: True              run_libero_eval.py:286
+                 INFO     | >> # episodes completed so    run_libero_eval.py:286
+                          far: 11                                               
+                 INFO     | >> # successes: 11 (100.0%)   run_libero_eval.py:286
+                 INFO     | >>                            run_libero_eval.py:286
+                          Task: pick up the black bowl on                       
+                          the stove and place it on the                         
+                          plate                                                 
+                 INFO     | >> Starting episode 12...     run_libero_eval.py:286
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_11_15/2026_11_15-09_27_36--episode=12--success=True--task=pick_up_the_black_bowl_on_the_stove_and_place_it_o.mp4
+11/15 [09:29:37] INFO     | >> Success: True              run_libero_eval.py:286
+                 INFO     | >> # episodes completed so    run_libero_eval.py:286
+                          far: 12                                               
+                 INFO     | >> # successes: 12 (100.0%)   run_libero_eval.py:286
+                 INFO     | >>                            run_libero_eval.py:286
+                          Task: pick up the black bowl on                       
+                          the stove and place it on the                         
+                          plate                                                 
+                 INFO     | >> Starting episode 13...     run_libero_eval.py:286
+Saved rollout MP4 at path ./rollouts/vla-adapter/2026_11_15/2026_11_15-09_27_36--episode=13--success=True--task=pick_up_the_black_bowl_on_the_stove_and_place_it_o.mp4
+11/15 [09:29:44] INFO     | >> Success: True              run_libero_eval.py:286
+                 INFO     | >> # episodes completed so    run_libero_eval.py:286
+                          far: 13                                               
+                 INFO     | >> # successes: 13 (100.0%)   run_libero_eval.py:286
+                 INFO     | >>                            run_libero_eval.py:286
+                          Task: pick up the black bowl on                       
+                          the stove and place it on the                         
+                          plate                                                 
+                 INFO     | >> Starting episode 14...     run_libero_eval.py:286
