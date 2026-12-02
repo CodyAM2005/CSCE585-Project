@@ -1,1 +1,5 @@
-drop_position,layers_dropped,latency_ms
+end_layers_removed,llm_layers_executed,median_total_latency_ms,speedup
+0,24,74.74,1.00
+1,23,73.79,1.01
+3,21,69.39,1.08
+12,12,56.48,1.32

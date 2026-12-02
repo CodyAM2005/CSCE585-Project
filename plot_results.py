@@ -41,3 +41,15 @@ for position in ["middle", "end"]:
               xlabel="Task #", ylabel="Task Success Rate (%)", ylim=(0, 120), xticks=range(10))
 
     print(f"{title}, average success:\n{rates.mean().map('{:.1%}'.format).to_string()}\n")
+
+# Latency: one bar per model, labeled with its latency and speedup
+latency = pd.read_csv(ROOT / "data" / "latency.csv")
+ms = latency.median_total_latency_ms
+ax = ms.plot.bar(color=STYLE["color"], figsize=(10, 6), rot=0, title="End Layer Pruning: Latency",
+                 xlabel="", ylabel="Median Total Latency (ms)", ylim=(0, ms.max() * 1.2))
+ax.set_xticklabels(LABELS)
+ax.bar_label(ax.containers[0], padding=3,
+             labels=[f"{t:.1f} ms\n({s:.2f}x speedup)" for t, s in zip(ms, latency.speedup)])
+plt.tight_layout()
+plt.savefig(OUT / "end_latency.png", dpi=200)
+plt.close()
