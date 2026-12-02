@@ -7,7 +7,6 @@ runs/
 rollouts/
 wandb/
 logs/
-*.log
 __pycache__/
 *.egg-info/
 outputs/
