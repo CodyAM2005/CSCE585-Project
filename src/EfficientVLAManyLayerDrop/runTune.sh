@@ -6,15 +6,20 @@
 #SBATCH --mem=32G
 #SBATCH --time=48:00:00
 #SBATCH --account=rc_general
-#SBATCH --output=/work/%u/vla-adapter/EfficientVLA/hpc_logs/qwt_%j/accuracy.out
-#SBATCH --error=/work/%u/vla-adapter/EfficientVLA/hpc_logs/qwt_%j/log.err
+#SBATCH --output=/work/%u/vla-adapter/CSCE585-Project/src/EfficientVLAManyLayerDrop/hpc_logs/qwt_%j/accuracy.out
+#SBATCH --error=/work/%u/vla-adapter/CSCE585-Project/src/EfficientVLAManyLayerDrop/hpc_logs/qwt_%j/log.err
 
 set -euo pipefail
 
 source /home/apps/anaconda/3.12/etc/profile.d/conda.sh
 conda activate vla-adapter
 
-cd /work/codyam/vla-adapter/EfficientVLA
+# --- Project layout: batch scripts live in <root>/src/<repo>, all checkpoints in <root>/checkpoints
+PROJECT_ROOT=${PROJECT_ROOT:-/work/$USER/vla-adapter/CSCE585-Project}
+SRC_DIR=$PROJECT_ROOT/src
+CKPT_DIR=$PROJECT_ROOT/checkpoints
+REPO_DIR=$SRC_DIR/EfficientVLAManyLayerDrop
+cd "$REPO_DIR"
 mkdir -p logs
 
 hostname
@@ -23,7 +28,7 @@ nvidia-smi
 data_name=libero_spatial_no_noops
 current_time=$(date +%Y%m%d_%H%M%S)
 
-export PYTHONPATH=${PYTHONPATH:-}:/work/codyam/vla-adapter/EfficientVLA/LIBERO
+export PYTHONPATH=${PYTHONPATH:-}:$SRC_DIR/EfficientVLA/LIBERO
 export OMP_NUM_THREADS=2
 export MKL_NUM_THREADS=2
 export TF_NUM_INTRAOP_THREADS=1
@@ -36,7 +41,7 @@ torchrun --standalone --nnodes 1 --nproc-per-node 1 vla-scripts/finetune.py \
   --config_file_path pretrained_models/configs \
   --data_root_dir libero_rlds \
   --dataset_name $data_name \
-  --run_root_dir outputs \
+  --run_root_dir "$CKPT_DIR" \
   --use_film False \
   --num_images_in_input 2 \
   --use_proprio True \
