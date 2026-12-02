@@ -1,0 +1,16 @@
+drop_position,layers_dropped,dataset,train_steps,task_id,success_rate
+middle,0,half,40000,0,0.98
+middle,0,half,40000,1,1
+middle,0,half,40000,2,1
+middle,0,half,40000,6,0.98
+middle,0,half,40000,7,1
+middle,1,half,40000,0,1
+middle,1,half,40000,1,0.98
+middle,1,half,40000,2,0.98
+middle,1,half,40000,6,0.98
+middle,1,half,40000,7,1
+middle,3,half,40000,0,1
+middle,3,half,40000,1,1
+middle,3,half,40000,2,1
+middle,3,half,40000,6,1
+middle,3,half,40000,7,0.96
