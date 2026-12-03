@@ -12,7 +12,7 @@ The team will meet 1-2 times weekly either in a designated location on campus or
 
 Decisions will be discussed as a group and logged into an audit log md file.
 ## Feedback Received and Responses
-Our team presents 09/08 in class, so we do not have feedback received at this time.
+Professor Pooyan's feedback was to make sure we do the project well and to keep him updated on how it progresses. We will update him as we complete milestones.
 ## Problem and Motivation
 When designing a solution to a problem using ML, it is important to fit that specific model to the specific problem. Smaller tasks can benefit from pruned models.  
 We are first replicating results of a SOTA VLM paper, then conducting an ablation study, making this a replication and extension project.  
@@ -57,7 +57,7 @@ Source code, configuration files, automated experiment scripts, raw and processe
 - Experiments may be computationally expensive or take too long. To mitigate this we will begin with smaller models, limited datasets, and a small set of layer configurations before scaling up the most promising experiments.
 - Results may vary across models or random seeds. To mitigate this, we will repeat key experiments with multiple seeds and report averages and variability rather than relying on one run.
 ## Reproducibility Plan
-Any dependencies, versions, etc will be listed here as we work on our project.
+As required of python projects, the repository uses uv and includes pyproject.toml and uv.lock, so running uv sync --frozen installs the exact dependency versions we used. Our trained model weights are hosted on Hugging Face so results can be reproduced without retraining.
 ## References
 Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., ... & Amodei, D. (2020). Scaling laws for neural language models. arXiv preprint arXiv:2001.08361.  
 Liu, H., Li, C., Wu, Q., & Lee, Y. J. (2023). Visual instruction tuning. Advances in neural information processing systems, 36, 34892-34916.  
