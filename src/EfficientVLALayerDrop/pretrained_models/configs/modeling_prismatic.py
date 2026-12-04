@@ -7,6 +7,7 @@ but exactly replicate the logic in `prismatic.models.vlms.prismatic.py`.
 """
 
 import logging
+import os
 from dataclasses import dataclass
 from functools import partial
 from typing import Any, Callable, ClassVar, Dict, List, Optional, Tuple, Union
@@ -850,7 +851,11 @@ class OpenVLAForActionPrediction(PrismaticForConditionalGeneration):
         # Must match the layer filtering in vla-scripts/finetune.py, otherwise the
         # action head's per-block layer indices are misaligned at inference time.
         hidden_states = list(language_model_output.hidden_states)
-        filtered_hidden_states = hidden_states[:-1]   # drop the final layer's output
+        # DROP_POSITION is set by runTune.sh / runEval.sh; training and eval must use the same value.
+        if os.environ.get("DROP_POSITION", "end") == "middle":
+            filtered_hidden_states = hidden_states[:13] + hidden_states[14:]
+        else:
+            filtered_hidden_states = hidden_states[:-1]   # drop the final layer's output
         for item in filtered_hidden_states:
             # last_hidden_states = output.hidden_states[-1]  # (B, seq_len, D)
             # Get hidden states for text portion of prompt+response (after the vision patches)

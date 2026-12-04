@@ -9,8 +9,14 @@
 #SBATCH --output=src/EfficientVLA/hpc_logs/runTune_%j.out
 #SBATCH --error=src/EfficientVLA/hpc_logs/runTune_%j.err
 
-# Fine-tunes the base (full-depth) VLA-Adapter model on LIBERO-Spatial. Submit from the project root:
-#   sbatch runTune.sh
+# Fine-tunes a VLA-Adapter model on LIBERO-Spatial. Submit from the project root:
+#   sbatch runTune.sh --layers_dropped <0|1|3|12> [--drop_position <middle|end>]
+#
+#   --layers_dropped  number of layers to drop (required); selects the folder in src/:
+#                     0 EfficientVLA, 1 EfficientVLALayerDrop,
+#                     3 EfficientVLAManyLayerDrop, 12 EfficientVLATwelveLayerDrop
+#   --drop_position   which layers to drop: middle or end (required unless 0 layers)
+# Output: checkpoints/<run settings>--drop<layers>_<position>_<time>--<step>_chkpt, log in src/<model>/logs.
 # Extra arguments go to finetune.py and override the values below, e.g. --max_steps 20
 
 set -euo pipefail
@@ -23,22 +29,62 @@ if [[ ! -f $PROJECT_ROOT/uv.lock || ! -d $PROJECT_ROOT/src/EfficientVLA ]]; then
 fi
 SRC_DIR=$PROJECT_ROOT/src
 CKPT_DIR=$PROJECT_ROOT/checkpoints
-REPO_DIR=$SRC_DIR/EfficientVLA
 export PATH=$HOME/.local/bin:$PATH   # default uv install location
 export HF_HOME=${HF_HOME:-$PROJECT_ROOT/.cache/huggingface}
+
+layers_dropped=
+drop_position=
+extra_args=()
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --layers_dropped) layers_dropped=${2:?--layers_dropped needs a value}; shift 2 ;;
+    --drop_position)  drop_position=${2:?--drop_position needs a value}; shift 2 ;;
+    *)                extra_args+=("$1"); shift ;;
+  esac
+done
+
+# Each model folder drops a fixed number of layers.
+case $layers_dropped in
+  0)  model=EfficientVLA ;;
+  1)  model=EfficientVLALayerDrop ;;
+  3)  model=EfficientVLAManyLayerDrop ;;
+  12) model=EfficientVLATwelveLayerDrop ;;
+  *)  echo "ERROR: --layers_dropped must be 0, 1, 3 or 12 (got '$layers_dropped')" >&2; exit 1 ;;
+esac
+
+# The model code reads DROP_POSITION. With nothing dropped there is no position to choose.
+if [[ $layers_dropped == 0 ]]; then
+  if [[ -n $drop_position ]]; then
+    echo "ERROR: --drop_position does not apply to --layers_dropped 0" >&2
+    exit 1
+  fi
+  unset DROP_POSITION
+  drop_name=drop0
+else
+  if [[ $drop_position != middle && $drop_position != end ]]; then
+    echo "ERROR: --drop_position must be middle or end (got '$drop_position')" >&2
+    exit 1
+  fi
+  export DROP_POSITION=$drop_position
+  drop_name=drop${layers_dropped}_$drop_position
+fi
+REPO_DIR=$SRC_DIR/$model
 
 # finetune.py opens pretrained_models/configs/config.json relative to the working directory.
 cd "$REPO_DIR"
 mkdir -p logs "$CKPT_DIR"
 
 data_name=libero_spatial_no_noops
-VLM_PATH=pretrained_models/prism-qwen25-extra-dinosiglip-224px-0_5b
+# The base VLM and dataset are shared by all models and live in EfficientVLA.
+VLM_PATH=$SRC_DIR/EfficientVLA/pretrained_models/prism-qwen25-extra-dinosiglip-224px-0_5b
+DATA_DIR=$SRC_DIR/EfficientVLA/libero_rlds
 
 for required in \
   "$PROJECT_ROOT/.venv/bin/torchrun" \
   "$VLM_PATH/config.json" \
   "$VLM_PATH/checkpoints/step-020792-epoch-01-loss=0.5268.pt" \
-  "libero_rlds/$data_name/1.0.0/dataset_info.json"; do
+  "$REPO_DIR/vla-scripts/finetune.py" \
+  "$DATA_DIR/$data_name/1.0.0/dataset_info.json"; do
   if [[ ! -e $required ]]; then
     echo "ERROR: missing $required" >&2
     exit 1
@@ -49,6 +95,10 @@ hostname
 nvidia-smi
 
 current_time=$(date +%Y%m%d_%H%M%S)
+run_name=${drop_name}_$current_time
+
+# The environment has EfficientVLA installed; put the selected model's code ahead of it.
+export PYTHONPATH=$REPO_DIR${PYTHONPATH:+:$PYTHONPATH}
 
 export OMP_NUM_THREADS=2
 export MKL_NUM_THREADS=2
@@ -64,7 +114,7 @@ unset KEEP_TASK_IDS
 uv run --project "$PROJECT_ROOT" --no-sync torchrun --standalone --nnodes 1 --nproc-per-node 1 vla-scripts/finetune.py \
   --vlm_path "$VLM_PATH" \
   --config_file_path pretrained_models/configs \
-  --data_root_dir libero_rlds \
+  --data_root_dir "$DATA_DIR" \
   --dataset_name $data_name \
   --run_root_dir "$CKPT_DIR" \
   --use_film False \
@@ -86,6 +136,6 @@ uv run --project "$PROJECT_ROOT" --no-sync torchrun --standalone --nnodes 1 --np
   --use_pro_version True \
   --wandb_entity "vla-adapter" \
   --wandb_project "$data_name" \
-  --run_id_note VLA-Adapter--${data_name}_A100_Full_Dataset--$current_time \
-  "$@" \
-  > logs/VLA-Adapter--${data_name}_A100_Full_Dataset--$current_time.log
+  --run_id_note "$run_name" \
+  "${extra_args[@]}" \
+  > "logs/$run_name.log"

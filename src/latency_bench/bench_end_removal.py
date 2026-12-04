@@ -126,6 +126,7 @@ def check_repo_slicing(model_cls, k):
 # ---------------------------------------------------------------------------------------------------------------------
 def main():
     args = parse_args()
+    os.environ["DROP_POSITION"] = "end"  # this benchmark only covers end removal
     k = args.num_end_layers_drop
     repo_dir = os.path.abspath(args.repo_dir)
     ckpt = os.path.abspath(args.pretrained_checkpoint)
