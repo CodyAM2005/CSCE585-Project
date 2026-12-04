@@ -22,7 +22,7 @@ Vision-Language-Action (VLA) models for robot control typically bolt a large pre
 - Challenges  
   - The straightforward way to "drop" layers — slicing off the last *k* hidden states before the action head — does not actually skip executing those layers in the underlying LLM forward pass, so it produces zero real latency savings; isolating the true effect of removal required building a separate benchmark that patches the model to truly skip layers and verifies the result is numerically equivalent to the naive approach.
   - Each value of *k* changes the number of decoder hidden states available to the action head, so each configuration needs its own re-trained action head and checkpoint rather than reusing one model across all k values — multiplying the training cost of the ablation by the number of configurations tested.
-  - Training and evaluating four full model variants (k=0, 1, 3, 12) plus running LIBERO benchmark rollouts for each is computationally expensive, requiring access to shared HPC/cloud GPU resources, which constrained how many configurations and seeds could be tested within the project timeline.
+  - Training and evaluating four full model variants (k=0, 1, 3, 12) plus running LIBERO benchmark rollouts for each is computationally expensive, requiring access to shared HPC/cloud GPU resources, which constrained how many configurations could be tested within the project timeline.
 
 ## Contribution  
 ### [`Replication of existing work`], [`Extension of existing work`]  
