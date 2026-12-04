@@ -29,8 +29,8 @@ Vision-Language-Action (VLA) models for robot control typically bolt a large pre
 ## Contribution  
 ### [`Replication of existing work`], [`Extension of existing work`]  
 We use 'VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action Model' [https://arxiv.org/abs/2509.09372] to reproduce their results. We improve their method as follows:  
-- Contribution 1  
-- Contribution 2  
+- Removed the features of 1, 3, and 12 middle LLM layers from the policy's inputs (the backbone still runs all 24 layers), and truncated the final 1, 3, and 12 backbone layers.
+- Measured task success on LIBERO-Spatial (10 tasks, 50 episodes per task) for every configuration, and measured median inference latency for final-layer truncation.
 
 ## References  
 ### `BibTeX` of all references used in the project. Can be included as a `references.bib` file in the repo.  
