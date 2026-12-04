@@ -17,7 +17,8 @@
 #                     0 EfficientVLA, 1 EfficientVLALayerDrop,
 #                     3 EfficientVLAManyLayerDrop, 12 EfficientVLATwelveLayerDrop
 #   --drop_position   where the layers were dropped in training: middle or end (required unless 0 layers)
-# Output: eval_logs/drop<layers>_<position>_chkpt<step>--<time>.log, plus the eval's own EVAL-*.txt summary.
+# Output: eval_logs/drop<layers>_<position>_chkpt<step>--<time>.log only. Latency is not profiled;
+# use runLatency.sh for that.
 # Extra arguments go to run_libero_eval.py and override the values below, e.g. --task_ids 7,1,6,2,0
 
 set -euo pipefail
@@ -124,6 +125,11 @@ nvidia-smi
 
 current_time=$(date +%Y%m%d_%H%M%S)
 
+# The eval also writes its own EVAL-*.txt copy of the log; send it to a scratch folder that is
+# deleted when the job ends, so eval_logs holds only the .log below.
+scratch_log_dir=$(mktemp -d)
+trap 'rm -rf "$scratch_log_dir"' EXIT
+
 # The environment has EfficientVLA installed; put the selected model's code ahead of it.
 export PYTHONPATH=$REPO_DIR:$SRC_DIR/EfficientVLA/LIBERO${PYTHONPATH:+:$PYTHONPATH}
 export OMP_NUM_THREADS=2
@@ -140,7 +146,8 @@ uv run --project "$PROJECT_ROOT" --no-sync python experiments/robot/libero/run_l
   --pretrained_checkpoint "$checkpoint" \
   --task_suite_name libero_spatial \
   --use_pro_version True \
-  --local_log_dir "$eval_logs" \
+  --local_log_dir "$scratch_log_dir" \
   --run_id_note "$run_name" \
+  --profile_latency False \
   "${extra_args[@]}" \
   > "$eval_logs/$run_name--$current_time.log" <<< n
