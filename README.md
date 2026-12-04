@@ -1,5 +1,7 @@
 # How Many Latent Layers Are Enough? Exploring the Impact of Latent Depth in VLAs  
 
+## Final Presentation Link: https://youtu.be/cPVTzmIkHxc
+
 ## Group Info  
 - Cody Miller   
   - Email: codyam@email.sc.edu  
@@ -7,8 +9,6 @@
   - Email: iattmore@email.sc.edu  
 - Dave Ringler  
   - Email: dringler@email.sc.edu  
-
-## Final Presentation Link: https://youtu.be/cPVTzmIkHxc
 
 ## Project Summary/Abstract  
 ### A short summary of the project (3–5 sentences maximum).  
