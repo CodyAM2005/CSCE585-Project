@@ -34,11 +34,9 @@ We use "VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action
 - Measured task success on LIBERO-Spatial (10 tasks, 50 episodes per task) for every configuration, and measured median inference latency for final-layer truncation.
 
 ## References  
-### `BibTeX` of all references used in the project. Can be included as a `references.bib` file in the repo.  
+### Included as a `references.bib` file in the repository root.  
 
 ---
-
-# < The following is only applicable for the final project submission >  
 
 ## Dependencies
 
@@ -71,6 +69,7 @@ CSCE585-Project/
 ├── runEval.sh                        # Slurm script for evaluation
 ├── runLatency.sh                     # Slurm script for latency benchmarking
 ├── plot_results.py                   # plots the results in data/
+├── references.bib                    # BibTeX for all references used in the project
 ├── pyproject.toml                    # project dependencies
 ├── uv.lock                           # exact dependency versions
 └── README.md
