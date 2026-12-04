@@ -53,30 +53,24 @@ We use 'VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action
 
 ```
 CSCE585-Project/
-├── EfficientVLA/                 # baseline VLA-Adapter (k=0): all 24 Qwen2.5-0.5B decoder layers run
-│   ├── prismatic/                #   model code: vision backbone (DINO+SigLIP) + Qwen2.5-0.5B LLM + action head
-│   ├── vla-scripts/               #   finetune.py, train.py, evaluate_calvin.py, deploy.py, merge_lora_weights_and_save.py
-│   ├── experiments/robot/         #   eval harness: run_libero_eval.py, openvla_utils.py, robot_utils.py
-│   ├── scripts/                   #   preprocess.py, pretrain.py, generate.py
-│   ├── outputs/                   #   (populated by the setup steps below) trained checkpoints — not tracked in git
-│   ├── data/, pretrained_models/  #   (populated by the setup steps below) downloaded datasets / VLM backbone — not tracked in git
-│   └── run*.sh                    #   SLURM job scripts for training/eval on a Slurm cluster
-├── EfficientVLALayerDrop/        # drops the final 1 decoder-layer hidden state before the action head (k=1); same layout
-├── EfficientVLAManyLayerDrop/    # drops the final 3 decoder-layer hidden states (k=3); same layout
-├── EfficientVLATwelveLayerDrop/  # drops the final 12 decoder-layer hidden states (k=12); same layout
-├── latency_bench/                # our benchmark: compares "hidden states ignored" vs. "layers truly removed"
-│   ├── bench_end_removal.py       #   core benchmark: loads a checkpoint, times inference both ways, verifies equivalence
-│   ├── run_end_removal_latency.sh #   Slurm batch script running k=0,1,3 back-to-back on one GPU/node
-│   ├── summarize_end_removal.py   #   combines per-k JSON results into a markdown/CSV table
-│   └── results/                   #   (created when you run it) per-run JSON + summary tables — not tracked in git
-├── Project-Proposal.md
-├── CSCE585_Partial_Results.pdf
-├── 585 Presentation.pptx
+├── src/
+│   ├── EfficientVLA/                 # baseline VLA-Adapter, no layers dropped; also holds the shared base VLM, dataset and LIBERO
+│   ├── EfficientVLALayerDrop/        # drops 1 layer (middle or end)
+│   ├── EfficientVLAManyLayerDrop/    # drops 3 layers (middle or end)
+│   ├── EfficientVLATwelveLayerDrop/  # drops 12 layers (middle or end)
+│   └── latency_bench/                # latency benchmark: ignoring layer outputs vs. removing the layers
+├── data/                             # result CSVs used for the plots (manually scribed from evaluation logs)
+├── figures/                          # plots created by plot_results.py
+├── docs/                             # final report, proposal, and presentations
+├── checkpoints/                      # trained checkpoints (not tracked in git)
+├── eval_logs/                        # evaluation logs, created by runEval.sh
+├── runTune.sh                        # Slurm script for training
+├── runEval.sh                        # Slurm script for evaluation
+├── plot_results.py                   # plots the results in data/
+├── pyproject.toml                    # project dependencies
+├── uv.lock                           # exact dependency versions
 └── README.md
 ```
-
-⚠️ Deviation from the course template: the mandatory root-level `run.<ext>` / `result.<ext>` / `data/` layout shown in the template doesn't exist at the project root today. The real equivalents are nested under `latency_bench/`: `run_end_removal_latency.sh` is the run script, `summarize_end_removal.py` is the result/plot script, and `latency_bench/results/` holds the result CSV/JSON instead of a root `data/` folder. Flagging this rather than describing files that aren't actually there — if the grading rubric needs literally-named root files, that's a separate follow-up to add thin wrapper scripts.
-TODO: add wrapper scripts
 
 ## How to Run
 
