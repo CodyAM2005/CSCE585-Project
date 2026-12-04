@@ -39,15 +39,15 @@ We use 'VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action
 
 ## Dependencies
 
-- Python 3.10.16
-- Linux with a CUDA-capable GPU (an A100/H100 class card for training; any CUDA GPU works for the latency benchmark)
-- conda (Anaconda or Miniconda)
-- PyTorch 2.2.0, torchvision 0.17.0, torchaudio 2.2.0
-- transformers 4.40.1, flash-attn 2.5.5, plus the rest of the pinned dependencies in each `EfficientVLA*/pyproject.toml` (accelerate, peft, timm, tensorflow 2.15, etc.) — these install automatically via `pip install -e .`
-- **Only required for the LIBERO simulated-task accuracy eval** (`experiments/robot/libero/run_libero_eval.py`), not for training or the latency benchmark: the [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) simulator package and `robosuite`
+- A Slurm cluster with CUDA GPUs; we used the UofSC HPC (A100 partition)
+- Python 3.10
+- [uv](https://docs.astral.sh/uv/)
+- PyTorch 2.2.0 (CUDA 12.1) and flash-attn 2.7.4.post1
+- transformers 4.40.1
+- TensorFlow 2.15.0
+- LIBERO, robosuite 1.4.1 and MuJoCo 3.7.0 (simulated evaluation)
 
-⚠️ Current Deviation from the course template: this project currently uses `conda` + `pip`, matching the upstream [VLA-Adapter](https://github.com/OpenHelix-Team/VLA-Adapter) codebase this project is built on, rather than `uv`. There is no `uv.lock` file. Migrating to `uv` would mean re-resolving `tensorflow`/`flash-attn`/CUDA-specific wheels, which is a non-trivial separate task — flagging this now rather than silently claiming compliance.
-TODO: figure out if we need to change this to be compatible with uv instead of pip. 
+`uv sync` installs Python and the packages above. The full list is in `pyproject.toml`, with exact versions in `uv.lock`.
 
 ## Directory Structure
 
@@ -80,54 +80,52 @@ TODO: add wrapper scripts
 
 ## How to Run
 
-These steps assume a Slurm-managed CUDA GPU cluster (what this project has been run on so far); adjust step 7 if running on a non-Slurm machine instead (e.g. drop the `#SBATCH` lines and invoke the `python` commands directly).
+These steps assume a Slurm cluster such as the UofSC HPC. On another cluster, change the `#SBATCH` partition and account in `runTune.sh` and `runEval.sh`. Run everything from the project root unless noted.
 
-### 1. Clone the repo
+### 1. Setup
+
 ```bash
-git clone https://github.com/CodyAM2005/CSCE585-Project.git
+git clone --recurse-submodules https://github.com/CodyAM2005/CSCE585-Project.git
 cd CSCE585-Project
+curl -LsSf https://astral.sh/uv/install.sh | sh     # skip if uv is installed
+export PATH=$HOME/.local/bin:$PATH
+export UV_CACHE_DIR=/work/$USER/.uv_cache           # keeps large files out of /home
+export UV_LINK_MODE=copy
+uv sync --frozen
+export HF_HOME=$PWD/.cache/huggingface
+
+# Base VLM (2.6 GB)
+uv run --no-sync hf download Stanford-ILIAD/prism-qwen25-extra-dinosiglip-224px-0_5b \
+  config.json "checkpoints/step-020792-epoch-01-loss=0.5268.pt" \
+  --local-dir src/EfficientVLA/pretrained_models/prism-qwen25-extra-dinosiglip-224px-0_5b
+
+# LIBERO-Spatial dataset
+uv run --no-sync hf download openvla/modified_libero_rlds --repo-type dataset \
+  --include "libero_spatial_no_noops/*" --local-dir src/EfficientVLA/libero_rlds
 ```
 
-### 2. Set up the conda environment
-```bash
-conda create -n vla-adapter python=3.10.16 -y
-conda activate vla-adapter
-pip install torch==2.2.0 torchvision==0.17.0 torchaudio==2.2.0
-cd EfficientVLA
-pip install -e .
-pip install packaging ninja
-pip install "flash-attn==2.5.5" --no-build-isolation
-cd ..
-```
-⚠️ Important: `EfficientVLA`, `EfficientVLALayerDrop`, `EfficientVLAManyLayerDrop`, and `EfficientVLATwelveLayerDrop` all install an editable package literally named `prismatic`. If you `pip install -e .` more than one of them into the *same* conda environment, the second install silently overwrites which repo's code `import prismatic` resolves to — there is no warning. To train or eval against a specific variant, re-run `pip install -e .` from inside that repo's directory first (or keep one conda env per variant if you need more than one installed at once). The `latency_bench` scripts below sidestep this entirely by inserting each repo's path directly rather than relying on the installed package, so they do not require re-running `pip install -e .` when switching between k values.
+### 2. Train
 
-### 3. Download the VLM backbone — only if you intend to train a new checkpoint
-Not needed to run the latency benchmark (step 6): a trained checkpoint is fully self-contained (weights, config, `dataset_statistics.json`, and the action-head/proprio-projector `.pt` files) — the backbone below is only read via `--vlm_path` during fine-tuning.
 ```bash
-# Download once, then symlink into each repo instead of downloading it 4x
-git clone https://huggingface.co/Stanford-ILIAD/prism-qwen25-extra-dinosiglip-224px-0_5b pretrained_models/prism-qwen25-extra-dinosiglip-224px-0_5b
-for repo in EfficientVLA EfficientVLALayerDrop EfficientVLAManyLayerDrop EfficientVLATwelveLayerDrop; do
-  mkdir -p "$repo/pretrained_models"
-  ln -s "$(pwd)/pretrained_models/prism-qwen25-extra-dinosiglip-224px-0_5b" "$repo/pretrained_models/"
-done
+sbatch runTune.sh --layers_dropped <0|1|3|12> --drop_position <middle|end>
 ```
 
-### 4. Download the LIBERO training dataset — only if you intend to train a new checkpoint
-Also not needed for the latency benchmark, and not needed for training itself unless you're fine-tuning (the benchmark uses a synthetic observation and never touches LIBERO's simulator or raw dataset at all — only `prismatic/vla/datasets/rlds/dataset.py`'s training data loader does).
+Omit `--drop_position` when `--layers_dropped` is 0. Checkpoints are saved to `checkpoints/` every 10,000 steps, and the log goes to `src/<model>/logs/`. Extra arguments are passed to `finetune.py`, e.g. `--max_steps 20`.
+
+### 3. Evaluate
+
 ```bash
-git clone git@hf.co:datasets/openvla/modified_libero_rlds data/libero
-# Per EfficientVLA/README.md: strip the "modified_" prefix from each dataset folder name, then
-# symlink data/libero into each EfficientVLA*/data/libero the same way as step 3.
+sbatch runEval.sh --checkpoint <checkpoint_folder> --layers_dropped <0|1|3|12> --drop_position <middle|end>
 ```
 
-### 5. Get checkpoints
-- **k=0 baseline**: can use VLA-Adapter's official published checkpoints directly, e.g. [VLA-Adapter/LIBERO-Spatial-Pro](https://huggingface.co/VLA-Adapter/LIBERO-Spatial-Pro), placed under `EfficientVLA/outputs/`.
-- **k=1 / k=3 / k=12 (layer-drop variants)**: cannot use the official checkpoints — their action head has a different block count (24 − k; see `prismatic/models/action_heads.py` in each repo) that only matches a checkpoint trained with that specific repo. Train your own via `vla-scripts/finetune.py` (see each repo's README) from inside the matching `EfficientVLA*` directory.
+`<checkpoint_folder>` is a folder name inside `checkpoints/`, or a path. `--layers_dropped` and `--drop_position` must match the values used in training; omit `--drop_position` when `--layers_dropped` is 0. Logs go to `eval_logs/`. Extra arguments are passed to `run_libero_eval.py`, e.g. `--task_ids 7,1,6,2,0`.
 
-### 6. Run the latency benchmark
+Check job status with `squeue -u $USER`.
+
+### 4. Run the latency benchmark
 ```bash
-cd latency_bench
-python bench_end_removal.py \
+cd src/latency_bench
+uv run --no-sync python bench_end_removal.py \
   --repo_dir ../EfficientVLALayerDrop \
   --pretrained_checkpoint <path-to-k1-checkpoint> \
   --num_end_layers_drop 1 \
@@ -138,9 +136,9 @@ Or run all configured k values at once via the batch script (edit `ROOT` and the
 sbatch run_end_removal_latency.sh
 ```
 
-### 7. Summarize the results
+### 5. Summarize the results
 ```bash
-python summarize_end_removal.py --results_dir results/<run-folder>
+uv run --no-sync python summarize_end_removal.py --results_dir results/<run-folder>
 ```
 This writes `end_removal_summary.md` and `.csv` with per-k latency, and `e2e_speedup_vs_k0` — the actual number this project is trying to produce.
 
