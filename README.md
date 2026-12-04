@@ -69,8 +69,8 @@ CSCE585-Project/
 ├── runEval.sh                        # Slurm script for evaluation
 ├── runLatency.sh                     # Slurm script for latency benchmarking
 ├── plot_results.py                   # plots the results in data/
-├── references.bib                    # BibTeX for all references used in the project
 ├── pyproject.toml                    # project dependencies
+├── references.bib                    # BibTeX for all references used in the project
 ├── uv.lock                           # exact dependency versions
 └── README.md
 ```
