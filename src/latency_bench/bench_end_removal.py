@@ -46,6 +46,7 @@ import re
 import time
 from types import SimpleNamespace
 
+import textwrap
 import numpy as np
 import torch
 import torch.nn as nn
@@ -104,29 +105,99 @@ def summarize(values, actions_per_query):
 
 
 def check_repo_slicing(model_cls, k):
-    """Make sure the imported repo does pure END removal of exactly k layers (guards against repo/k mix-ups)."""
+    """Verify configurable final-layer removal."""
     src = inspect.getsource(model_cls._regression_or_discrete_prediction)
-    code = "\n".join(l.split("#", 1)[0].rstrip() for l in src.splitlines() if l.split("#", 1)[0].strip())
-    if k == 0:
-        ok = "language_model_output.hidden_states[0:]" in code and "filtered_hidden_states" not in code
-        expect = "for item in language_model_output.hidden_states[0:]"
-    else:
-        ok = re.search(rf"filtered_hidden_states\s*=\s*hidden_states\[\s*:\s*-\s*{k}\s*\]", code) is not None
-        expect = f"filtered_hidden_states = hidden_states[:-{k}]"
-    if not ok:
+
+    required = (
+        'num_end_layers_drop = getattr(self, "num_end_layers_drop", 12)',
+        "hidden_states[:-num_end_layers_drop]",
+        "num_end_layers_drop == 0",
+    )
+
+    if not all(item in src for item in required):
         raise RuntimeError(
-            f"Repo hidden-state filtering does not match END removal with k={k} (expected `{expect}` in "
-            f"_regression_or_discrete_prediction). Wrong --repo_dir for this k?"
+            "Repository does not support configurable end-layer removal."
         )
-    return expect
+
+    return f"configurable end removal (k={k})"
+
+def compile_benchmark_method(original, source, extra_globals=None):
+    """Compile an adapted method in memory without changing its source file."""
+    namespace = dict(original.__globals__)
+    namespace.update(extra_globals or {})
+    filename = "<latency_bench_adaptation>"
+    exec(compile(textwrap.dedent(source), filename, "exec"), namespace)
+    return namespace[original.__name__]
 
 
-# ---------------------------------------------------------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------------------------------------------------------
+def check_repo_slicing(model_cls, k):
+    """Adapt main's fixed layer filtering for this benchmark process only."""
+    original = model_cls._regression_or_discrete_prediction
+    source = textwrap.dedent(inspect.getsource(original))
+
+    old = '''\
+    if os.environ.get("DROP_POSITION", "end") == "middle":
+        filtered_hidden_states = hidden_states[:7] + hidden_states[19:]
+    else:
+        filtered_hidden_states = hidden_states[:-12]'''
+
+    new = '''\
+    num_end_layers_drop = self.num_end_layers_drop
+    filtered_hidden_states = (
+        hidden_states
+        if num_end_layers_drop == 0
+        else hidden_states[:-num_end_layers_drop]
+    )'''
+
+    if source.count(old) != 1:
+        raise RuntimeError(
+            "Model filtering changed; review the benchmark adaptation."
+        )
+
+    model_cls._regression_or_discrete_prediction = compile_benchmark_method(
+        original, source.replace(old, new, 1)
+    )
+    return f"benchmark-only configurable end removal (k={k})"
+
+
+def configure_benchmark_action_head(get_action_head, num_blocks):
+    """Adapt the head constructor without changing the model source files."""
+    head_cls = get_action_head.__globals__["L1RegressionActionHead"]
+    original = head_cls.__init__
+    source = textwrap.dedent(inspect.getsource(original))
+
+    source, count = re.subn(
+        r"\bnum_blocks\s*=\s*12\b",
+        "num_blocks=_benchmark_num_blocks",
+        source,
+    )
+    if count != 1:
+        raise RuntimeError(
+            "Action-head constructor changed; review the benchmark adaptation."
+        )
+
+    # Compiling outside the class removes the context required by super().
+    if source.count("super().__init__()") != 1:
+        raise RuntimeError(
+            "Action-head initialization changed; review the benchmark adaptation."
+        )
+    source = source.replace(
+        "super().__init__()",
+        "super(_benchmark_head_cls, self).__init__()",
+        1,
+    )
+
+    head_cls.__init__ = compile_benchmark_method(
+        original,
+        source,
+        {
+            "_benchmark_num_blocks": num_blocks,
+            "_benchmark_head_cls": head_cls,
+        },
+    )
+
 def main():
     args = parse_args()
-    os.environ["DROP_POSITION"] = "end"  # this benchmark only covers end removal
     k = args.num_end_layers_drop
     repo_dir = os.path.abspath(args.repo_dir)
     ckpt = os.path.abspath(args.pretrained_checkpoint)
@@ -173,6 +244,7 @@ def main():
     vla.eval().to(DEVICE)
     _load_dataset_stats(vla, ckpt)
     vla.set_version("vla-adapter")
+    vla.num_end_layers_drop = k
 
     cfg = SimpleNamespace(
         model_family="openvla",
@@ -195,16 +267,36 @@ def main():
         cfg.unnorm_key = f"{cfg.unnorm_key}_no_noops"
     assert cfg.unnorm_key in vla.norm_stats, f"unnorm key {cfg.unnorm_key} not in norm_stats"
 
-    proprio_projector = get_proprio_projector(cfg, vla.llm_dim, proprio_dim=PROPRIO_DIM)
-    action_head = get_action_head(cfg, vla.llm_dim)  # num_blocks comes from the repo's action_heads.py
-    processor = AutoProcessor.from_pretrained(ckpt, trust_remote_code=False)
-
-    lm = vla.language_model            # Qwen2ForCausalLM
-    decoder = lm.model                 # Qwen2Model
+    lm = vla.language_model
+    decoder = lm.model
     L = len(decoder.layers)
+
+    if not 0 <= k < L:
+        raise ValueError(f"Invalid layer removal count: {k}")
+
+    # Load all 24 original pretrained action-head blocks.
+    configure_benchmark_action_head(get_action_head, L)
+
+    proprio_projector = get_proprio_projector(
+        cfg, vla.llm_dim, proprio_dim=PROPRIO_DIM
+    )
+    action_head = get_action_head(cfg, vla.llm_dim)
+
+    # Keep the first L-k pretrained blocks.
+    action_head.model.mlp_resnet_blocks = torch.nn.ModuleList(
+        list(action_head.model.mlp_resnet_blocks)[:L-k]
+    )
+
     num_blocks = len(action_head.model.mlp_resnet_blocks)
-    if num_blocks != L - k:
-        raise RuntimeError(f"Action head has {num_blocks} blocks but L-k = {L}-{k} = {L - k}. Wrong repo/checkpoint for k?")
+
+    if num_blocks != L-k:
+        raise RuntimeError(
+            f"Action head has {num_blocks} blocks, expected {L-k}"
+        )
+
+    processor = AutoProcessor.from_pretrained(
+        ckpt, trust_remote_code=False
+    )
 
     # ---- Instrumentation (in-memory only) ---------------------------------------------------------------------------
     state = {"pad": 0, "time": False, "llm_ms": [], "model_ms": [], "count": False, "executed": [], "probe": None}

@@ -66,6 +66,7 @@ CSCE585-Project/
 ├── eval_logs/                        # evaluation logs, created by runEval.sh
 ├── runTune.sh                        # Slurm script for training
 ├── runEval.sh                        # Slurm script for evaluation
+├── runLatency.sh                     # Slurm script for latency benchmarking
 ├── plot_results.py                   # plots the results in data/
 ├── pyproject.toml                    # project dependencies
 ├── uv.lock                           # exact dependency versions
@@ -74,7 +75,7 @@ CSCE585-Project/
 
 ## How to Run
 
-These steps assume a Slurm cluster such as the UofSC HPC. On another cluster, change the `#SBATCH` partition and account in `runTune.sh` and `runEval.sh`. Run everything from the project root unless noted.
+These steps assume a Slurm cluster such as the UofSC HPC. On another cluster, change the `#SBATCH` partition and account in `runTune.sh`, `runEval.sh` and `runLatency.sh`. Run everything from the project root unless noted.
 
 ### 1. Setup
 
@@ -121,22 +122,26 @@ sbatch runEval.sh --checkpoint <checkpoint_folder> --layers_dropped <0|1|3|12> -
 Check job status with `squeue -u $USER`.
 
 ### 4. Run the latency benchmark
+
+From the project root, using an unpruned Pro checkpoint with a 24-block action head:
+
 ```bash
-cd src/latency_bench
-uv run --no-sync python bench_end_removal.py \
-  --repo_dir ../EfficientVLALayerDrop \
-  --pretrained_checkpoint <path-to-k1-checkpoint> \
-  --num_end_layers_drop 1 \
-  --output_json results/k1.json
+sbatch runLatency.sh --checkpoint <path-to-baseline-checkpoint>
 ```
-Or run all configured k values at once via the batch script (edit `ROOT` and the `CKPT_K0/K1/K3` paths at the top first to match where your checkpoints actually live):
+
+This benchmarks removing 0, 1, 3, and 12 final decoder layers using the existing uv environment. All configurations use the same baseline checkpoint, with model adaptations applied in memory only. Results and summaries are saved under `src/latency_bench/results/<run-folder>/`.
+
+To view options:
+
 ```bash
-sbatch run_end_removal_latency.sh
+bash runLatency.sh --help
 ```
 
 ### 5. Summarize the results
+
 ```bash
-uv run --no-sync python summarize_end_removal.py --results_dir results/<run-folder>
+uv run --no-sync python src/latency_bench/summarize_end_removal.py \
+  --results_dir src/latency_bench/results/<run-folder>
 ```
 This writes `end_removal_summary.md` and `.csv` with per-k latency, and `e2e_speedup_vs_k0` — the actual number this project is trying to produce.
 
