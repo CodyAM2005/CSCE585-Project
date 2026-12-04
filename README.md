@@ -27,7 +27,7 @@ Vision-Language-Action (VLA) models for robot control typically bolt a large pre
   - Training and evaluating four full model variants (k=0, 1, 3, 12) plus running LIBERO benchmark rollouts for each is computationally expensive, requiring access to shared HPC/cloud GPU resources, which constrained how many configurations could be tested within the project timeline.
 
 ## Contribution  
-### [`Ablation study`]
+### [`Replication of existing work`], [`Extension of existing work`] 
 
 We use "VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action Model" (https://arxiv.org/abs/2509.09372) as our baseline and study how many LLM layers its policy needs:
 - Removed the features of 1, 3, and 12 middle LLM layers from the policy's inputs (the backbone still runs all 24 layers), and truncated the final 1, 3, and 12 backbone layers.
