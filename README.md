@@ -100,7 +100,7 @@ uv run --no-sync hf download Stanford-ILIAD/prism-qwen25-extra-dinosiglip-224px-
 uv run --no-sync hf download openvla/modified_libero_rlds --repo-type dataset \
   --include "libero_spatial_no_noops/*" --local-dir src/EfficientVLA/libero_rlds
 
-# Trained checkpoints (all runs, ~44 GB)
+# Trained checkpoints
 uv run --no-sync hf download CodyAM/CSCE585-Project \
   --local-dir checkpoints
 ```
