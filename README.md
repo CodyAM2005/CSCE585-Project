@@ -147,6 +147,13 @@ uv run --no-sync python src/latency_bench/summarize_end_removal.py \
 ```
 This writes `end_removal_summary.md` and `.csv` with per-k latency, and `e2e_speedup_vs_k0` — the actual number this project is trying to produce.
 
+### 6. Make the plots
+
+```bash
+uv run --no-sync python plot_results.py
+```
+Reads `data/` and saves the plots to `figures/`.
+
 ## Demo  
 - This is a research project, so there is no application or front end to demo. Our results are presented in the video linked at the top of this README.
 ---
